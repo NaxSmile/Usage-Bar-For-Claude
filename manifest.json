@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Usage Bar for Claude",
+  "version": "1.1.0",
+  "description": "Unofficial. Shows usage limits, a context estimate and a cache timer above the claude.ai chat box. All data stays local.",
+  "permissions": [
+    "cookies",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://claude.ai/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://claude.ai/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
